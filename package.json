@@ -1,0 +1,1 @@
+{"description":"Event-based early-macro fingerprint and Fearless draft planner for League of Legends (GRID data)","engines":{"node":">=22"},"license":"MIT","name":"macroprint","private":true,"scripts":{"extract":"node tools/extract.mjs","serve":"node tools/serve.mjs","test":"node --test test/*.test.mjs"},"type":"module","version":"0.1.0"}

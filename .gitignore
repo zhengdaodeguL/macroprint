@@ -1,0 +1,11 @@
+# GRID starter data and any raw/derived extracts must never enter this repo.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+derived/
+scratch/
+node_modules/
+.DS_Store

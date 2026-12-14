@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macroprint — early-macro fingerprint &amp; Fearless draft planner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Macroprint</h1>
+  <p class="tagline">Event-based early-macro fingerprint (first 14 minutes) + Fearless-aware draft recommendations,
+  built on GRID League of Legends event feeds.</p>
+  <p id="coverage" class="coverage">Loading aggregates…</p>
+  <div id="load-error" class="error" hidden>
+    <p><strong>No aggregates loaded.</strong> Run the extractor first
+    (<code>node tools/extract.mjs</code> with <code>STL_DATA_DIR</code> pointing at the GRID starter data),
+    serve this folder (<code>node tools/serve.mjs</code>), or pick an aggregates file:</p>
+    <input type="file" id="agg-file" accept="application/json">
+  </div>
+</header>
+
+<main id="app" hidden>
+  <section id="fingerprint-section">
+    <h2>1 · Team fingerprint vs league baseline</h2>
+    <label>Team
+      <select id="team-select"></select>
+    </label>
+    <label>Opponent (for draft macro fit)
+      <select id="opp-select"></select>
+    </label>
+    <div id="team-summary" class="summary"></div>
+    <div id="fingerprint-bars"></div>
+    <h3>Macro warning card</h3>
+    <ul id="warning-card" class="warnings"></ul>
+    <p class="note">Deviations are measured against the league baseline; rate metrics use the sampling
+    standard error at the team's sample size, so small samples do not produce spurious warnings.
+    Macroprint reads objective, kill, tempo and vision-score events only — it makes no claim about
+    opening paths, invasions, lane swaps or ward placement (the feed has no ward events and only
+    sparse position snapshots).</p>
+  </section>
+
+  <section id="bo5-section">
+    <h2>2 · BO5 series resource-allocation planner</h2>
+    <label>Game 1 side choice
+      <select id="bo5-side">
+        <option value="blue">Blue</option>
+        <option value="red">Red</option>
+      </select>
+    </label>
+    <div id="bo5-plan"></div>
+  </section>
+
+  <section id="draft-section">
+    <h2>3 · Fearless draft recommendation engine</h2>
+    <p class="note"><strong>Inputs:</strong> game number; champions each team already used earlier in the
+    series (Fearless-locked for that team); current-game bans; current-game picks by role; champion
+    aggregates from the extractor (picks, bans, win rate when picked, early-objective association);
+    opponent first-objective tendency from §1.
+    <strong>Outputs:</strong> ranked next-pick candidates per open role and ranked ban candidates, each
+    with its score breakdown (strength = shrunk win rate, presence = pick+ban rate, macro fit =
+    early-objective association vs the opponent's tendency, role fit). Scores are transparent and
+    additive — see <code>lib/draft.mjs</code> and <code>docs/METHODOLOGY.md</code>.</p>
+
+    <div class="draft-controls">
+      <label>Game number
+        <input type="number" id="game-number" min="1" max="5" value="1">
+      </label>
+      <label>Our locked champions (earlier games, comma-separated)
+        <input type="text" id="locked-us" placeholder="e.g. Azir, Varus, Rell, Jayce, Sejuani">
+      </label>
+      <label>Opponent locked champions (comma-separated)
+        <input type="text" id="locked-them" placeholder="e.g. Corki, Rumble, Neeko, Ashe, Braum">
+      </label>
+      <label>Current-game bans (comma-separated, both teams)
+        <input type="text" id="bans" placeholder="e.g. Skarner, Ambessa">
+      </label>
+    </div>
+    <div id="pick-inputs" class="pick-inputs"></div>
+    <p id="fearless-pressure" class="note"></p>
+    <div id="recommendations"></div>
+  </section>
+
+  <section id="scrim-section">
+    <h2>4 · Private scrim import (local only)</h2>
+    <p class="note">Import your own scrim results as CSV. The file is parsed in your browser and merged
+    with the selected team's public aggregates, weighted by games. Nothing is uploaded.
+    Format (one row per game, from your team's view):</p>
+    <pre>date,opponent,side,result,first_objective,first_drake,first_grubs,scuttler_top,scuttler_bot,plates_top,plates_mid,plates_bot,kills14,level_ups14,purchases14,vision14
+2026-01-10,Team X,blue,win,us:dragon,1,0,0,1,2,1,0,5,38,41,74</pre>
+    <input type="file" id="scrim-file" accept=".csv,text/csv">
+    <div id="scrim-result"></div>
+  </section>
+
+  <section id="backtest-section">
+    <h2>5 · Walk-forward backtest (proof the fingerprint carries signal)</h2>
+    <div id="backtest"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Macroprint · aggregates computed from GRID starter data; raw data never leaves the extractor.
+  Method, validation and limitations: <code>docs/METHODOLOGY.md</code>.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

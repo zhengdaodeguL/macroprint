@@ -1,0 +1,28 @@
+# AI workflow disclosure
+
+This file is an honest record of how AI tools were used on Macroprint. It is kept
+voluntarily for transparency.
+
+## What happened on Day 1 (2026-12-14)
+
+- The plan was for **Codex CLI** (model `gpt-6-astra`, highest reasoning effort, via a
+  self-hosted gateway) to write the Day 1 code under human direction. Codex was attempted
+  first, three times, including a trivial file-creation task. Its tool calls were
+  malformed upstream — it emitted tool-call markup as text instead of executing tools —
+  and it created zero files. Codex therefore did **not** write any of the Day 1 code.
+- Day 1 code was written by **Muse** (Anthropic's agent, via Muse) acting as the
+  fallback builder, following a human-approved spec: concept, data red lines, claims ban
+  and deliverables were set by the entrant; the agent implemented, ran the extractor on
+  the real corpus, and ran the test suite.
+- **JetBrains tooling:** Junie CLI 26.12.1 is installed on the build machine but is
+  **not yet authenticated**, so no JetBrains tool (Junie, IntelliJ/WebStorm) has been used
+  on this project yet. A Junie review pass is planned once authentication is completed,
+  and this file will be updated with what it actually did. No JetBrains use is claimed
+  for Day 1.
+
+## Human role
+
+Concept selection and approval, rule/eligibility checking, data-license boundaries,
+review of outputs and numbers, and final submission decisions are the entrant's.
+All reported numbers come from running the extractor and tests in this repo; nothing
+is presented as measured that was not measured.
