@@ -20,6 +20,14 @@ voluntarily for transparency.
   and this file will be updated with what it actually did. No JetBrains use is claimed
   for Day 1.
 
+## 2026-12-16 (Draft UX)
+
+- Codex CLI was retried first for the Draft UX item and failed the same way as
+  Day 1: it emitted tool-call markup as text and changed zero files. The item
+  (champion autocomplete, click-to-assign, series persistence with auto-lock)
+  was implemented by Muse as fallback; test suite now 20/20.
+- JetBrains tooling is still unauthenticated; still no JetBrains use claimed.
+
 ## Human role
 
 Concept selection and approval, rule/eligibility checking, data-license boundaries,

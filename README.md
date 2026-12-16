@@ -22,7 +22,10 @@ scouting & draft management).
    role, champion aggregates (picks/bans/win rate/early-objective association), opponent
    first-objective tendency. Outputs: ranked next-pick candidates per open role and ranked
    ban candidates, each with a transparent score breakdown
-   (strength / presence / macro fit / role fit). See `lib/draft.mjs`.
+   (strength / presence / macro fit / role fit). See `lib/draft.mjs`. Champion
+   fields autocomplete; recommendations assign with one click; series state
+   auto-saves in the browser and Finish-game auto-locks both teams' picks
+   (`lib/series.mjs`).
 4. **Private scrim import** — CSV parsed locally in the browser and merged with public
    aggregates, weighted by games. Nothing is uploaded.
 5. **Walk-forward backtest** — chronological 70/30 split; logistic regression on

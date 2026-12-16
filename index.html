@@ -67,16 +67,23 @@
         <input type="number" id="game-number" min="1" max="5" value="1">
       </label>
       <label>Our locked champions (earlier games, comma-separated)
-        <input type="text" id="locked-us" placeholder="e.g. Azir, Varus, Rell, Jayce, Sejuani">
+        <input type="text" id="locked-us" list="champion-names" placeholder="e.g. Azir, Varus, Rell, Jayce, Sejuani">
       </label>
       <label>Opponent locked champions (comma-separated)
-        <input type="text" id="locked-them" placeholder="e.g. Corki, Rumble, Neeko, Ashe, Braum">
+        <input type="text" id="locked-them" list="champion-names" placeholder="e.g. Corki, Rumble, Neeko, Ashe, Braum">
       </label>
       <label>Current-game bans (comma-separated, both teams)
-        <input type="text" id="bans" placeholder="e.g. Skarner, Ambessa">
+        <input type="text" id="bans" list="champion-names" placeholder="e.g. Skarner, Ambessa">
       </label>
     </div>
+    <datalist id="champion-names"></datalist>
     <div id="pick-inputs" class="pick-inputs"></div>
+    <p class="series-actions">
+      <button type="button" id="finish-game">Finish game → lock picks, next game</button>
+      <button type="button" id="reset-series">Reset series</button>
+      <span class="note">Series state auto-saves in this browser; champion fields autocomplete.
+      Click <em>pick</em>/<em>ban</em> on a recommendation to assign it.</span>
+    </p>
     <p id="fearless-pressure" class="note"></p>
     <div id="recommendations"></div>
   </section>

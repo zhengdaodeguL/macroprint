@@ -30,3 +30,7 @@ pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; pad
 code { background:#21262d; padding:.05rem .3rem; border-radius:4px; }
 footer { color:var(--muted); font-size:.88rem; }
 @media (max-width: 720px) { .bar-row { grid-template-columns: 150px 1fr 130px; } }
+button { background:#21262d; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:.35rem .7rem; cursor:pointer; }
+button:hover { border-color:var(--accent); }
+button.assign { padding:.05rem .45rem; font-size:.8rem; color:var(--accent); }
+.series-actions { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }

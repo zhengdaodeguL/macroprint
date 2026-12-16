@@ -21,8 +21,11 @@ Internal target: submit 2026-12-21. Official deadline 2027-01-13 03:00 CST.
    actually did.
 2. **Patch-windowed aggregates:** extractor option to aggregate only recent patches
    (e.g. last 3) and UI toggle pooled vs recent, to address meta drift.
-3. **Draft UX:** champion autocomplete, click-to-assign from recommendations,
-   series-state persistence across games (auto-lock picks after each game).
+3. ~~**Draft UX**~~ — done 2026-12-16: champion autocomplete (datalist from
+   aggregates), click-to-assign pick/ban from recommendations, series-state
+   persistence in localStorage with Finish-game auto-lock (`lib/series.mjs`,
+   20/20 tests). Codex retried first and failed the same way as Day 1
+   (tool-call markup as text, zero files); Muse implemented as fallback.
 4. **Polish:** screenshots for Devpost, empty/loading states, mobile layout check.
 5. **Public repo + demo link:** create public GitHub repo (license visible), deploy
    static app (GitHub Pages or equivalent), verify logged-out access.
