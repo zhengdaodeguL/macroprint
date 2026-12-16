@@ -10,7 +10,7 @@ voluntarily for transparency.
   first, three times, including a trivial file-creation task. Its tool calls were
   malformed upstream — it emitted tool-call markup as text instead of executing tools —
   and it created zero files. Codex therefore did **not** write any of the Day 1 code.
-- Day 1 code was written by **Muse** (Anthropic's agent, via Muse) acting as the
+- Day 1 code was written by **Muse** (Meta's personal AI agent) acting as the
   fallback builder, following a human-approved spec: concept, data red lines, claims ban
   and deliverables were set by the entrant; the agent implemented, ran the extractor on
   the real corpus, and ran the test suite.

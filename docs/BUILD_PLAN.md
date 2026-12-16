@@ -34,10 +34,10 @@ Internal target: submit 2026-12-21. Official deadline 2027-01-13 03:00 CST.
    take them from the deployed demo so they match what judges open.
 5. **Public repo + demo link:** create public GitHub repo (license visible), deploy
    static app (GitHub Pages or equivalent), verify logged-out access.
-6. **Video (<3 min, public):** script → record showing fingerprint, warning card,
+6. **Video (<3 min, public):** script drafted 2026-12-16 in `docs/SUBMISSION_DRAFT.md` → record showing fingerprint, warning card,
    draft recommendations and JetBrains tool use → upload → verify public playback
    logged-out before submitting.
-7. **Submission checklist:** Category 2 requirements (interactive draft tool with
+7. **Submission checklist:** Devpost draft + checklist prepared 2026-12-16 in `docs/SUBMISSION_DRAFT.md` (numbers re-verified against aggregates.json; also corrected AI_SHOWCASE.md, which wrongly called Muse an Anthropic agent). Category 2 requirements (interactive draft tool with
    explained inputs/outputs ✓, GRID dataset analysed ✓, methodology ✓, public repo +
    license, demo link, video, JetBrains evidence), draft shown to entrant for
    confirmation before final submit.
