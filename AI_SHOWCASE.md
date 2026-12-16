@@ -28,6 +28,14 @@ voluntarily for transparency.
   was implemented by Muse as fallback; test suite now 20/20.
 - JetBrains tooling is still unauthenticated; still no JetBrains use claimed.
 
+## 2026-12-16 (Polish: error states + mobile)
+
+- Same fallback as above: implemented by Muse. Aggregates shape validation
+  (`lib/aggregates.mjs`) so a wrong/truncated file shows a readable error
+  instead of a blank page, unknown-champion and same-team warnings in the UI,
+  and a mobile layout pass (stacked bars, scrollable tables). Test suite
+  23/23. JetBrains tooling still unauthenticated; still no JetBrains use claimed.
+
 ## Human role
 
 Concept selection and approval, rule/eligibility checking, data-license boundaries,

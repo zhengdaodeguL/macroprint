@@ -11,9 +11,9 @@
   <h1>Macroprint</h1>
   <p class="tagline">Event-based early-macro fingerprint (first 14 minutes) + Fearless-aware draft recommendations,
   built on GRID League of Legends event feeds.</p>
-  <p id="coverage" class="coverage">Loading aggregates…</p>
+  <p id="coverage" class="coverage" aria-live="polite">Loading aggregates…</p>
   <div id="load-error" class="error" hidden>
-    <p><strong>No aggregates loaded.</strong> Run the extractor first
+    <p id="load-error-message"><strong>No aggregates loaded.</strong> Run the extractor first
     (<code>node tools/extract.mjs</code> with <code>STL_DATA_DIR</code> pointing at the GRID starter data),
     serve this folder (<code>node tools/serve.mjs</code>), or pick an aggregates file:</p>
     <input type="file" id="agg-file" accept="application/json">
@@ -84,6 +84,7 @@
       <span class="note">Series state auto-saves in this browser; champion fields autocomplete.
       Click <em>pick</em>/<em>ban</em> on a recommendation to assign it.</span>
     </p>
+    <p id="unknown-champions" class="note warn" aria-live="polite"></p>
     <p id="fearless-pressure" class="note"></p>
     <div id="recommendations"></div>
   </section>

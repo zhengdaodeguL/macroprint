@@ -26,7 +26,12 @@ Internal target: submit 2026-12-21. Official deadline 2027-01-13 03:00 CST.
    persistence in localStorage with Finish-game auto-lock (`lib/series.mjs`,
    20/20 tests). Codex retried first and failed the same way as Day 1
    (tool-call markup as text, zero files); Muse implemented as fallback.
-4. **Polish:** screenshots for Devpost, empty/loading states, mobile layout check.
+4. **Polish:** empty/loading/error states and mobile layout done 2026-12-16
+   (aggregates shape validation with readable errors in `lib/aggregates.mjs`,
+   unknown-champion and same-team-as-opponent warnings, stacked fingerprint
+   bars and scrollable tables under 720px, visible focus outlines; 23/23
+   tests, static serve verified). Screenshots for Devpost still pending —
+   take them from the deployed demo so they match what judges open.
 5. **Public repo + demo link:** create public GitHub repo (license visible), deploy
    static app (GitHub Pages or equivalent), verify logged-out access.
 6. **Video (<3 min, public):** script → record showing fingerprint, warning card,

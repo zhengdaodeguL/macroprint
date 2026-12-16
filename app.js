@@ -3,6 +3,7 @@ import { recommend, fearlessPressure } from './lib/draft.mjs';
 import { ROLES } from './lib/roles.mjs';
 import { parseScrimCsv, mergeScrimIntoTeam } from './lib/csv.mjs';
 import { advanceSeries, parseSeriesState, serializeSeriesState } from './lib/series.mjs';
+import { validateAggregates, unknownChampions } from './lib/aggregates.mjs';
 
 const SERIES_KEY = 'macroprint-series-v1';
 
@@ -54,6 +55,9 @@ function renderFingerprint() {
       `<span class="bar-vals">${d.fmt(d.teamValue)} vs league ${d.fmt(d.leagueValue)}</span></div>`;
   }).join('') + '<p class="note">Blue bar = team · orange tick = league baseline.</p>';
 
+  if (selectedOpponent().id === team.id) {
+    $('team-summary').innerHTML += ' · <strong>same team selected as opponent</strong> — pick a different opponent for draft macro fit.';
+  }
   const warnings = warningCard(team, league);
   $('warning-card').innerHTML = warnings.length
     ? warnings.map((w) => `<li>${esc(w.text)}</li>`).join('')
@@ -138,6 +142,14 @@ function renderDraft() {
     totalGames: agg.coverage.gamesAggregated,
     opponentFirstObjective: opp.firstObjective,
   };
+  const entered = [
+    ...state.locked.us, ...state.locked.them, ...state.bans,
+    ...Object.values(state.picks.us), ...Object.values(state.picks.them),
+  ];
+  const unknown = unknownChampions(entered, agg.champions);
+  $('unknown-champions').textContent = unknown.length
+    ? `Not in the aggregates, so not scored or locked: ${unknown.join(', ')}. Check spelling (autocomplete lists every known champion).`
+    : '';
   const rec = recommend(state, agg.champions, ctx);
   const pressure = fearlessPressure(state);
   $('fearless-pressure').textContent =
@@ -205,7 +217,20 @@ function initPickInputs() {
   ).join('');
 }
 
+function showLoadError(message) {
+  $('coverage').textContent = '';
+  $('app').hidden = true;
+  $('load-error').hidden = false;
+  $('load-error-message').textContent = message;
+}
+
 function start(data) {
+  const { ok, errors } = validateAggregates(data);
+  if (!ok) {
+    showLoadError(`That aggregates file cannot be used: ${errors.join('; ')}. ` +
+      'Re-run the extractor or pick a valid aggregates.json:');
+    return;
+  }
   agg = data;
   $('load-error').hidden = true;
   $('app').hidden = false;
@@ -268,13 +293,17 @@ function start(data) {
 
 $('agg-file').addEventListener('change', async (e) => {
   const file = e.target.files[0];
-  if (file) start(JSON.parse(await file.text()));
+  if (!file) return;
+  try {
+    start(JSON.parse(await file.text()));
+  } catch {
+    showLoadError('That file is not valid JSON. Pick an aggregates.json produced by the extractor:');
+  }
 });
 
 fetch('data/aggregates.json')
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(start)
-  .catch(() => {
-    $('coverage').textContent = '';
-    $('load-error').hidden = false;
-  });
+  .catch(() => showLoadError(
+    'No aggregates loaded. Run the extractor first (node tools/extract.mjs with STL_DATA_DIR ' +
+    'pointing at the GRID starter data), serve this folder (node tools/serve.mjs), or pick an aggregates file:'));
