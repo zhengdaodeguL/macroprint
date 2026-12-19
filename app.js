@@ -44,7 +44,7 @@ function renderFingerprint() {
       ? ` · when taking the first objective: dragon ${pct(team.firstObjectiveChoice.dragon)} / void grubs ${pct(team.firstObjectiveChoice.voidGrubs)} (n=${team.firstObjectiveChoice.n})`
       : '');
 
-  const devs = deviations(team, league);
+  const devs = deviations(merged, league);
   $('fingerprint-bars').innerHTML = devs.map((d) => {
     const max = Math.max(d.teamValue, d.leagueValue) * 1.25 || 1;
     const tw = Math.min(100, (d.teamValue / max) * 100);
@@ -58,7 +58,7 @@ function renderFingerprint() {
   if (selectedOpponent().id === team.id) {
     $('team-summary').innerHTML += ' · <strong>same team selected as opponent</strong> — pick a different opponent for draft macro fit.';
   }
-  const warnings = warningCard(team, league);
+  const warnings = warningCard(merged, league);
   $('warning-card').innerHTML = warnings.length
     ? warnings.map((w) => `<li>${esc(w.text)}</li>`).join('')
     : '<li>No deviation beyond 1.5σ at this sample size — fingerprint is close to league baseline.</li>';
