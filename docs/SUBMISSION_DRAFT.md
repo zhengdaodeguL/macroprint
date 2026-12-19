@@ -69,7 +69,7 @@ Full record: `AI_SHOWCASE.md`.
 ## Links (fill only after logged-out verification)
 
 - Public repo (MIT license visible): [REPO URL]
-- Live demo: [DEMO URL]
+- Live demo: https://zhengdaodegul.github.io/macroprint/ (public, verified 2026-12-19)
 - Video (<3 min, public): [VIDEO URL]
 - Screenshots: take from the deployed demo, not localhost.
 
@@ -97,7 +97,7 @@ Narration uses only numbers visible on the deployed demo at recording time.
 - [x] Methodology document
 - [ ] JetBrains evidence (`.junie/` or `.idea/`) from a real authenticated pass
 - [ ] Public repo + visible MIT license, logged-out verified
-- [ ] Demo link, logged-out verified
+- [x] Demo link, logged-out verified (2026-12-19)
 - [ ] Public video <3 min, logged-out playback verified (title loads)
 - [ ] Screenshots from deployed demo
 - [ ] Entrant confirms final draft before submit

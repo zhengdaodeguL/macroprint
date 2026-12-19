@@ -1,5 +1,8 @@
 # Macroprint
 
+
+**Live demo:** https://zhengdaodegul.github.io/macroprint/
+
 **Event-based early-macro fingerprint, Fearless-aware.** Macroprint turns GRID League of
 Legends event feeds into a pre-series scouting tool: each team's first-14-minutes event
 fingerprint (first neutral objective choice/timing, scuttler side, turret-plate lane
