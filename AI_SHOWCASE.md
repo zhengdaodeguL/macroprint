@@ -42,3 +42,12 @@ Concept selection and approval, rule/eligibility checking, data-license boundari
 review of outputs and numbers, and final submission decisions are the entrant's.
 All reported numbers come from running the extractor and tests in this repo; nothing
 is presented as measured that was not measured.
+
+## 2026-12-19 (JetBrains Junie review — authenticated)
+
+- JetBrains account created and Junie CLI authenticated via JetBrains account
+  login (Junie Lite free tier). Junie ran a real review pass on this repo and
+  wrote `.junie/AGENTS.md` (project guidelines) and `docs/JUNIE_REVIEW.md`
+  (three file-referenced findings). Finding 1 — scrim imports not updating the
+  displayed fingerprint — was fixed the same day; 23/23 tests pass. This is
+  the JetBrains tool use claimed for this submission.
