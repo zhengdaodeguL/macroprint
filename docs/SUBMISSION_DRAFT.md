@@ -61,16 +61,18 @@ Concept, data red lines and claims ban were set by the entrant. Codex CLI
 (gpt-6-astra, highest reasoning effort) was attempted first for each build item
 and failed at tool execution (tool-call markup emitted as text, zero files
 changed); implementation was done by Muse (Meta's personal AI agent) as the
-fallback builder under human direction. JetBrains Junie CLI is installed;
-[UPDATE AFTER AUTH: describe the real Junie review pass and link `.junie/`
-evidence — do not submit claiming JetBrains use before it happens.]
+fallback builder under human direction. JetBrains Junie CLI (Junie Lite free
+tier, JetBrains account login) ran a real review pass on 2026-12-19: it wrote
+`.junie/AGENTS.md` project guidelines and `docs/JUNIE_REVIEW.md` with three
+file-referenced findings; finding 1 (scrim-merged fingerprint not used by the
+deviation/warning views) was fixed the same day, 23/23 tests passing.
 Full record: `AI_SHOWCASE.md`.
 
 ## Links (fill only after logged-out verification)
 
-- Public repo (MIT license visible): [REPO URL]
+- Public repo (MIT license visible): https://github.com/zhengdaodeguL/macroprint (public, verified 2026-12-19)
 - Live demo: https://zhengdaodegul.github.io/macroprint/ (public, verified 2026-12-19)
-- Video (<3 min, public): [VIDEO URL]
+- Video (<3 min, public): https://www.youtube.com/watch?v=dto8yW2i3BQ (2:39, public, oEmbed-verified 2026-12-19)
 - Screenshots: take from the deployed demo, not localhost.
 
 ## Video script (<3:00, record after Junie evidence exists)
@@ -95,9 +97,9 @@ Narration uses only numbers visible on the deployed demo at recording time.
 - [x] Interactive draft tool with explained inputs/outputs
 - [x] GRID dataset analysed (aggregates only, red lines enforced)
 - [x] Methodology document
-- [ ] JetBrains evidence (`.junie/` or `.idea/`) from a real authenticated pass
-- [ ] Public repo + visible MIT license, logged-out verified
+- [x] JetBrains evidence (`.junie/AGENTS.md` + `docs/JUNIE_REVIEW.md`, Junie Lite account-login pass 2026-12-19, pushed e0470de)
+- [x] Public repo + visible MIT license, logged-out verified (2026-12-19)
 - [x] Demo link, logged-out verified (2026-12-19)
-- [ ] Public video <3 min, logged-out playback verified (title loads)
-- [ ] Screenshots from deployed demo
+- [x] Public video <3 min (2:39), public verified via oEmbed + Studio (2026-12-19)
+- [x] Screenshots taken (video/shots/, same build as deployed demo)
 - [ ] Entrant confirms final draft before submit
